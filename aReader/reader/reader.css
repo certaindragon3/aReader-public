@@ -1,0 +1,185 @@
+/* 背景色样式的优先级提高*/
+body.reader-mode-active {
+  background-color: var(--reader-bg-color, #ffffff) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 普通模式下的背景色 */
+body.reader-mode-active {
+  background-color: var(--reader-bg-color, #ffffff) !important;
+}
+
+.reader-mode-active {
+  background-color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.reader-mode-container {
+  max-width: 700px; /* 略微减小最大宽度以提高可读性 */
+  margin: 0 auto;
+  padding: 2rem;
+  color: #333;
+  line-height: 1.6; /* 稍微减小行高，使文本更紧凑 */
+  letter-spacing: 0.01em; /* 轻微增加字间距 */
+  font-size: 18px; /* 默认字体大小 */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: width 0.3s ease, margin-right 0.3s ease;
+}
+
+/* 针对所有元素重置样式 */
+.reader-mode-container * {
+  background: none !important;
+  color: #333 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 设置中文字体 */
+.reader-mode-container :lang(zh),
+.reader-mode-container :lang(zh-CN),
+.reader-mode-container :lang(zh-TW) {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif !important;
+}
+
+/* 设置英文字体 */
+.reader-mode-container {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* 超链接样式优化 - 更加简洁 */
+.reader-mode-container a {
+  color: #555 !important; /* 使用较浅的颜色，减少干扰 */
+  text-decoration: none !important;
+  border-bottom: 1px dotted #999 !important; /* 使用下划虚线，更加优雅 */
+  padding-bottom: 1px !important;
+  transition: color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.reader-mode-container a:hover {
+  color: #000 !important;
+  border-bottom: 1px solid #555 !important;
+  text-decoration: none !important; /* 覆盖默认设置，使用自定义下划线 */
+}
+
+/* 保留粗体样式 */
+.reader-mode-container strong,
+.reader-mode-container b {
+  font-weight: bold !important;
+}
+
+/* 保留斜体样式 */
+.reader-mode-container i,
+.reader-mode-container em {
+  font-style: italic !important;
+}
+
+/* 标题样式 */
+.reader-content h1 {
+  font-size: 2rem !important;
+  margin-bottom: 2rem !important;
+  color: #222 !important;
+  font-weight: bold !important;
+}
+
+.reader-content h2 {
+  font-size: 1.5rem !important;
+  margin: 1.5rem 0 1rem !important;
+  color: #222 !important;
+  font-weight: bold !important;
+}
+
+.reader-content h3 {
+  font-size: 1.25rem !important;
+  margin: 1.25rem 0 0.75rem !important;
+  color: #222 !important;
+  font-weight: bold !important;
+}
+
+/* 段落样式 */
+.reader-content p {
+  margin-bottom: 1rem !important; /* 稍微缩小段落间距 */
+  font-size: 1rem !important; /* 适合阅读的字体大小 */
+}
+
+/* 增加代码块样式 */
+.reader-content pre, .reader-content code {
+  background-color: #f5f5f5 !important;
+  border-radius: 3px !important;
+  padding: 0.2em 0.4em !important;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !important;
+  font-size: 0.9em !important;
+}
+
+.reader-content pre {
+  padding: 1em !important;
+  overflow-x: auto !important;
+}
+
+
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  body.reader-mode-active {
+    background-color: #1a1a1a !important;
+  }
+
+  .reader-mode-active {
+    background-color: #1a1a1a !important;
+    /* 使用 CSS 变量记录用户选择的颜色，以便退出深色模式时恢复 */
+    --user-selected-bg-color: var(--reader-bg-color);
+  }
+  
+  .reader-mode-container {
+    color: #e0e0e0 !important;
+  }
+  
+  .reader-mode-container * {
+    color: #e0e0e0 !important;
+  }
+  
+  /* 深色模式下的链接样式 */
+  .reader-mode-container a {
+    color: #aaa !important;
+    border-bottom: 1px dotted #777 !important;
+  }
+  
+  .reader-mode-container a:hover {
+    color: #fff !important;
+    border-bottom: 1px solid #aaa !important;
+  }
+
+  .reader-content pre, .reader-content code {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+  }
+}
+
+/* 确保在退出深色模式时恢复用户选择的颜色 */
+@media (prefers-color-scheme: light) {
+  .reader-mode-active {
+    background-color: var(--user-selected-bg-color, var(--reader-bg-color)) !important;
+  }
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+  .reader-mode-container {
+    padding: 1rem;
+  }
+  
+  .reader-content h1 {
+    font-size: 1.5rem !important;
+  }
+  
+  .reader-content h2 {
+    font-size: 1.25rem !important;
+  }
+  
+  .reader-content h3 {
+    font-size: 1.1rem !important;
+  }
+}

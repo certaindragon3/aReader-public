@@ -1,0 +1,26 @@
+/* ADHD Helper 样式 */
+.adhd-active .adhd-processed strong {
+  color: #000 !important;
+  font-weight: 700 !important;
+}
+
+.adhd-word {
+  display: inline-block;
+  margin: 0 1px;
+}
+
+.adhd-word strong {
+  color: #000;
+  font-weight: 700;
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .adhd-active .adhd-processed strong {
+    color: #fff !important;
+  }
+
+  .adhd-word strong {
+    color: #fff;
+  }
+}

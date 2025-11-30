@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 200px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #7B0019 ;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    .label {
+      font-size: 14px;
+      color: #333;
+    }
+    .divider {
+      margin: 16px -16px;
+      border-top: 1px solid #eee;
+    }
+    .color-select {
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 12px;
+      background-color: white;
+      cursor: pointer;
+    }
+    
+    .color-select:hover {
+      border-color: #7B0019 ;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="label">Reader Mode</span>
+    <label class="switch">
+      <input type="checkbox" id="readerModeToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="container">
+    <span class="label">Bionic Reading Font</span>
+    <label class="switch">
+      <input type="checkbox" id="adhdHelperToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="container">
+    <span class="label">OpenDyslexic Font</span>
+    <label class="switch">
+      <input type="checkbox" id="dyslexiaSupportToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <!-- chatbox开关 -->
+  <div class="container">
+    <span class="label">Chat Assistant</span>
+    <label class="switch">
+      <input type="checkbox" id="chatboxToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="container">
+    <span class="label">Background Color</span>
+    <select id="bgColorSelect" class="color-select">
+      <option value="#ffffff">White</option>
+      <option value="#f5f5dc">Beige</option>
+      <option value="#f0fff0">Mint</option>
+    </select>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
