@@ -3,3 +3,11 @@ node_modules/
 *.log
 venv/
 function_flow/
+
+# Credentials and secrets
+google_credential.json
+*credential*.json
+*.pem
+*.key
+.env
+.env.*

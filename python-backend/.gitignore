@@ -1,3 +1,4 @@
 .DS_Store
 .env
-.google_credential.json
+google_credential.json
+*credential*.json
