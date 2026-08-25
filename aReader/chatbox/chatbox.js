@@ -387,7 +387,7 @@ function parseMarkdown(text) {
       // 创建ChatApiService
       if (!window.ChatApiService) {
         window.ChatApiService = {
-          baseUrl: 'http://127.0.0.1:5000',
+          baseUrl: 'https://areader.jiesen-huang.com/api',
           
           setBaseUrl(url) {
             this.baseUrl = url;

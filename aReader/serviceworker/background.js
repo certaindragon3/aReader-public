@@ -320,56 +320,20 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === "backend-tts" && info.selectionText) {
-      const text = info.selectionText;
-
-      fetch('http://127.0.0.1:5000/synthesize', { // Your backend URL
-          method: 'POST',
-          headers: {
-              'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ text: text })
-      })
-      .then(response => {
-          if (!response.ok) {
-              throw new Error(`HTTP error! status: ${response.status}`);
-          }
-          return response.json();
-      })
-      .then(data => {
-          if (data.audioContent) {
-              playAudio(tab.id, data.audioContent);
-          } else if (data.error) {
-              console.error("Backend error:", data.error);
-                chrome.notifications.create({
-                  type: 'basic',
-                  iconUrl: 'images/icon48.png',
-                  title: 'Backend Error',
-                  message: data.error
-                });
-          }
-      })
-      .catch(error => {
-          console.error("Error communicating with backend:", error);
-            chrome.notifications.create({
-              type: 'basic',
-              iconUrl: 'images/icon48.png',
-              title: 'Communication Error',
-              message: 'Could not communicate with the backend server.'
-            });
-      });
+  if (info.menuItemId === "backend-tts" && info.selectionText && tab?.id) {
+      speakSelection(tab.id, info.selectionText);
   }
 });
 
-function playAudio(tabId, audioContent) {
-  const audioDataURL = 'data:audio/wav;base64,' + audioContent;
-
+function speakSelection(tabId, text) {
   chrome.scripting.executeScript({
       target: { tabId: tabId },
-      func: (dataUrl) => {
-          const audio = new Audio(dataUrl);
-          audio.play().catch(e => console.error("Audio playback error:", e));
+      func: (selection) => {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(selection);
+          utterance.rate = 1;
+          window.speechSynthesis.speak(utterance);
       },
-      args: [audioDataURL]
+      args: [text]
   });
 }
